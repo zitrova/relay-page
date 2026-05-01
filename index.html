@@ -1,11 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Relay Page</title>
+  <meta charset="UTF-8">
+  <title>Simple Relay by GitHub Pages</title>
+  <script>
+    async function doRelay() {
+      const target = document.getElementById('url').value.trim();
+      if (!target) {
+        alert("لطفاً لینک هدف را وارد کن");
+        return;
+      }
+
+      // از allorigins.win استفاده می‌کنیم به عنوان رله اصلی
+      const relayUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(target);
+
+      document.getElementById('status').innerText = "در حال درخواست...";
+      try {
+        const res = await fetch(relayUrl);
+        const txt = await res.text();
+        document.getElementById('output').value = txt;
+        document.getElementById('status').innerText = "✅ انجام شد";
+      } catch (err) {
+        document.getElementById('status').innerText = "❌ خطا در دریافت";
+        console.error(err);
+      }
+    }
+  </script>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 40px; direction: rtl; }
+    textarea { width: 90%; height: 250px; margin-top: 10px; }
+  </style>
 </head>
 <body>
-    <h1>Welcome to Relay Page</h1>
+  <h2>ریلی ساده با GitHub Pages</h2>
+  <input type="text" id="url" placeholder="لینک مقصد مثلاً https://example.com" size="60">
+  <button onclick="doRelay()">دریافت از طریق رله</button>
+  <p id="status"></p>
+  <textarea id="output" placeholder="پاسخ اینجا نمایش داده می‌شود"></textarea>
 </body>
 </html>
